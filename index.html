@@ -2,189 +2,186 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>?</title>
-  <!-- Vista previa oculta al compartir el link -->
   <meta property="og:title" content="?" />
   <meta property="og:description" content="?" />
   <meta name="description" content="?" />
+  <meta name="theme-color" content="#f5f0e8" />
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #faf7f2;
-      color: #292524;
-      font-family: Georgia, 'Times New Roman', serif;
-      padding: 2rem;
+      background: #f5f0e8;
+      color: #24201e;
+      font-family: Georgia, "Times New Roman", serif;
+      padding: 20px;
       text-align: center;
+      overflow-x: hidden;
     }
 
-    .container {
-      max-width: 420px;
+    #fx { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+    .p {
+      position: absolute;
+      font-size: 1.2rem;
+      animation: fly 800ms ease-out forwards;
+    }
+    @keyframes fly {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.2); }
+    }
+
+    .box {
       width: 100%;
+      max-width: 360px;
+      background: #fffcf7;
+      border: 1px solid rgba(36, 32, 30, 0.12);
+      border-radius: 26px;
+      padding: 28px 20px;
+      box-shadow: 0 14px 35px rgba(36, 32, 30, 0.07);
     }
 
-    /* Personaje minimalista animado */
-    .character {
-      display: inline-block;
-      margin-bottom: 1.5rem;
+    .bear {
+      background: none;
+      border: none;
       cursor: pointer;
-      animation: breathe 3.2s ease-in-out infinite;
+      touch-action: manipulation;
+      animation: float 3s ease-in-out infinite;
     }
+    .bear.pop { animation: pop 0.45s ease; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.1) translateY(-10px); } 100% { transform: scale(1); } }
 
-    @keyframes breathe {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
+    .paw { transform-origin: 135px 102px; animation: wave 2.2s ease-in-out infinite; }
+    @keyframes wave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-16deg); } }
 
-    .hand {
-      transform-origin: 96px 78px;
-      animation: wave 2.2s ease-in-out infinite;
-    }
+    .glasses { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); transform-origin: 90px 76px; }
+    .bear.up .glasses { transform: translateY(-9px); }
+    .eyes { opacity: 0; transition: opacity 0.2s; }
+    .bear.up .eyes { opacity: 1; }
 
-    @keyframes wave {
-      0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(-18deg); }
-      50% { transform: rotate(6deg); }
-      75% { transform: rotate(-14deg); }
-    }
-
-    .eye {
-      transform-origin: center;
-      animation: blink 4.5s infinite;
-    }
-
-    @keyframes blink {
-      0%, 95%, 100% { transform: scaleY(1); }
-      97.5% { transform: scaleY(0.1); }
-    }
-
-    h1 {
-      font-size: 1.55rem;
-      font-weight: normal;
-      margin-bottom: 1rem;
-      color: #1c1917;
-    }
-
-    p {
-      font-size: 1.02rem;
-      line-height: 1.7;
-      color: #57534e;
-      margin-bottom: 1.8rem;
-    }
+    h1 { font-size: 1.4rem; font-weight: normal; margin: 8px 0; }
+    .msg { color: #57534e; font-size: 0.98rem; line-height: 1.55; margin-bottom: 18px; }
 
     .quote {
-      border-top: 1px solid #e7e5e4;
-      border-bottom: 1px solid #e7e5e4;
-      padding: 1.2rem 0.5rem;
-      margin-bottom: 1.5rem;
+      border-top: 1px solid rgba(36, 32, 30, 0.12);
+      border-bottom: 1px solid rgba(36, 32, 30, 0.12);
+      padding: 13px 6px;
+      margin-bottom: 18px;
       font-style: italic;
-      color: #44403c;
-      font-size: 0.96rem;
-      line-height: 1.6;
-      transition: opacity 0.25s ease;
+      font-size: 0.93rem;
+      line-height: 1.5;
     }
+    .quote span { display: block; margin-top: 5px; font-style: normal; font-size: 0.78rem; color: #78716c; font-family: system-ui, sans-serif; }
 
-    .author {
-      display: block;
-      margin-top: 0.5rem;
-      font-style: normal;
+    .btns { display: flex; gap: 10px; justify-content: center; }
+    button.act {
+      font-family: system-ui, sans-serif;
       font-size: 0.85rem;
-      color: #78716c;
-    }
-
-    button {
-      background: none;
-      border: 1px solid #d6d3d1;
-      color: #57534e;
-      padding: 0.45rem 1.1rem;
+      font-weight: 600;
+      padding: 10px 16px;
       border-radius: 999px;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.82rem;
       cursor: pointer;
-      transition: background 0.2s, color 0.2s;
+      border: 1px solid #24201e;
+      touch-action: manipulation;
     }
-
-    button:hover {
-      background: #292524;
-      color: #faf7f2;
-      border-color: #292524;
-    }
+    .ghost { background: transparent; color: #24201e; }
+    .solid { background: #24201e; color: #fffcf7; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Personaje simple que saluda y parpadea -->
-    <div class="character" onclick="nextQuote()" title="Tocame">
-      <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
-        <!-- Cuerpo -->
-        <circle cx="60" cy="68" r="34" fill="#e7e5e4" stroke="#292524" stroke-width="2.5"/>
-        <!-- Brazito saludando -->
-        <path class="hand" d="M92 66 Q106 54 102 42" stroke="#292524" stroke-width="4" stroke-linecap="round"/>
-        <!-- Ojos -->
-        <circle class="eye" cx="48" cy="62" r="3.2" fill="#292524"/>
-        <circle class="eye" cx="72" cy="62" r="3.2" fill="#292524"/>
-        <!-- Mejillas suaves -->
-        <circle cx="40" cy="70" r="4" fill="#fca5a5" opacity="0.55"/>
-        <circle cx="80" cy="70" r="4" fill="#fca5a5" opacity="0.55"/>
-        <!-- Sonrisa -->
-        <path d="M51 74 Q60 82 69 74" stroke="#292524" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <div id="fx"></div>
+  <main class="box">
+    <button class="bear" id="bear" type="button" aria-label="Osito">
+      <svg width="150" height="132" viewBox="0 0 180 160" fill="none">
+        <circle cx="46" cy="44" r="20" fill="#b8835a" stroke="#24201e" stroke-width="3"/>
+        <circle cx="46" cy="44" r="9" fill="#deb696"/>
+        <circle cx="134" cy="44" r="20" fill="#b8835a" stroke="#24201e" stroke-width="3"/>
+        <circle cx="134" cy="44" r="9" fill="#deb696"/>
+        <ellipse cx="90" cy="126" rx="38" ry="26" fill="#b8835a" stroke="#24201e" stroke-width="3"/>
+        <ellipse cx="90" cy="128" rx="20" ry="14" fill="#e8cfb8"/>
+        <g class="paw"><ellipse cx="135" cy="102" rx="12" ry="19" transform="rotate(-24 135 102)" fill="#9c6a45" stroke="#24201e" stroke-width="3"/></g>
+        <circle cx="90" cy="78" r="45" fill="#b8835a" stroke="#24201e" stroke-width="3"/>
+        <g class="eyes">
+          <circle cx="71" cy="74" r="4" fill="#24201e"/>
+          <circle cx="109" cy="74" r="4" fill="#24201e"/>
+        </g>
+        <ellipse cx="90" cy="94" rx="20" ry="14" fill="#e8cfb8" stroke="#24201e" stroke-width="2.5"/>
+        <ellipse cx="90" cy="88" rx="6.5" ry="4.5" fill="#24201e"/>
+        <path d="M82 98 Q90 105 98 98" stroke="#24201e" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        <g class="glasses">
+          <path d="M44 70 H136" stroke="#24201e" stroke-width="4" stroke-linecap="round"/>
+          <rect x="48" y="64" width="37" height="23" rx="8" fill="#1c1917" stroke="#24201e" stroke-width="3"/>
+          <rect x="95" y="64" width="37" height="23" rx="8" fill="#1c1917" stroke="#24201e" stroke-width="3"/>
+          <path d="M85 72 H95" stroke="#24201e" stroke-width="4"/>
+          <path d="M56 81 L67 68" stroke="#faf7f2" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
+          <path d="M103 81 L114 68" stroke="#faf7f2" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
+        </g>
       </svg>
+    </button>
+
+    <h1>vaaaaamos arriba ese ánimo</h1>
+    <p class="msg">Queda otra instancia y sé que podés</p>
+
+    <div class="quote">
+      <div id="qText">“El fracaso es simplemente la oportunidad de empezar de nuevo, esta vez con más inteligencia.”</div>
+      <span id="qAuth">— Henry Ford</span>
     </div>
 
-    <h1>Bruno, no te desanimes.</h1>
-
-    <p>
-      Que Álgebra y Geometría no te bajonee
-      Todavía queda otra instancia, y yo sé que podés, animos Bruno
-    </p>
-
-    <div class="quote" id="quoteBox">
-      <span id="quoteText">“El fracaso es simplemente la oportunidad de empezar de nuevo, esta vez con más inteligencia.”</span>
-      <span class="author" id="quoteAuthor">— Henry Ford</span>
+    <div class="btns">
+      <button class="act ghost" id="qBtn" type="button">otra frase</button>
+      <button class="act solid" id="hBtn" type="button">ánimos! </button>
     </div>
-
-    <button onclick="nextQuote()">leer otra</button>
-  </div>
+  </main>
 
   <script>
     const quotes = [
-      {
-        text: "“El fracaso es simplemente la oportunidad de empezar de nuevo, esta vez con más inteligencia.”",
-        author: "— Henry Ford"
-      },
-      {
-        text: "“La victoria más importante es siempre la que está por venir.”",
-        author: "— Enzo Ferrari"
-      },
-      {
-        text: "“Ya sea que creas que puedes o que creas que no puedes, tienes razón.”",
-        author: "— Henry Ford"
-      }
+      { t: "“El fracaso es simplemente la oportunidad de empezar de nuevo, esta vez con más inteligencia.”", a: "— Henry Ford" },
+      { t: "“La victoria más importante es siempre la que está por venir.”", a: "— Enzo Ferrari" },
+      { t: "“Ya sea que creas que puedes o que creas que no puedes, tienes razón.”", a: "— Henry Ford" }
     ];
+    let i = 0, up = false;
+    const bear = document.getElementById("bear");
+    const fx = document.getElementById("fx");
 
-    let i = 0;
-    const box = document.getElementById("quoteBox");
-    const text = document.getElementById("quoteText");
-    const author = document.getElementById("quoteAuthor");
-
-    function nextQuote() {
-      i = (i + 1) % quotes.length;
-      box.style.opacity = "0";
-      setTimeout(() => {
-        text.textContent = quotes[i].text;
-        author.textContent = quotes[i].author;
-        box.style.opacity = "1";
-      }, 200);
+    function burst(x, y) {
+      const icons = ["?", "??", "???"];
+      for (let k = 0; k < 7; k++) {
+        const el = document.createElement("span");
+        el.className = "p";
+        el.textContent = icons[k % icons.length];
+        const ang = (Math.PI * 2 * k) / 7;
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        el.style.setProperty("--x", Math.cos(ang) * 65 + "px");
+        el.style.setProperty("--y", Math.sin(ang) * 65 - 20 + "px");
+        fx.appendChild(el);
+        setTimeout(() => el.remove(), 820);
+      }
     }
+
+    function hype(e) {
+      bear.classList.remove("pop");
+      void bear.offsetWidth;
+      bear.classList.add("pop");
+      if (navigator.vibrate) navigator.vibrate(15);
+      const r = bear.getBoundingClientRect();
+      burst(e?.clientX || r.left + r.width / 2, e?.clientY || r.top + r.height / 2);
+    }
+
+    bear.addEventListener("click", (e) => { up = !up; bear.classList.toggle("up", up); hype(e); });
+    document.getElementById("hBtn").addEventListener("click", hype);
+    document.getElementById("qBtn").addEventListener("click", () => {
+      i = (i + 1) % quotes.length;
+      document.getElementById("qText").textContent = quotes[i].t;
+      document.getElementById("qAuth").textContent = quotes[i].a;
+      hype();
+    });
   </script>
 </body>
 </html>
