@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>?</title>
+  <!-- Vista previa oculta al compartir el link -->
+  <meta property="og:title" content="?" />
+  <meta property="og:description" content="?" />
+  <meta name="description" content="?" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #faf7f2;
+      color: #292524;
+      font-family: Georgia, 'Times New Roman', serif;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 420px;
+      width: 100%;
+    }
+
+    /* Personaje minimalista animado */
+    .character {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      cursor: pointer;
+      animation: breathe 3.2s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .hand {
+      transform-origin: 96px 78px;
+      animation: wave 2.2s ease-in-out infinite;
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-18deg); }
+      50% { transform: rotate(6deg); }
+      75% { transform: rotate(-14deg); }
+    }
+
+    .eye {
+      transform-origin: center;
+      animation: blink 4.5s infinite;
+    }
+
+    @keyframes blink {
+      0%, 95%, 100% { transform: scaleY(1); }
+      97.5% { transform: scaleY(0.1); }
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: normal;
+      margin-bottom: 1rem;
+      color: #1c1917;
+    }
+
+    p {
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: #57534e;
+      margin-bottom: 1.8rem;
+    }
+
+    .quote {
+      border-top: 1px solid #e7e5e4;
+      border-bottom: 1px solid #e7e5e4;
+      padding: 1.2rem 0.5rem;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+      color: #44403c;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      transition: opacity 0.25s ease;
+    }
+
+    .author {
+      display: block;
+      margin-top: 0.5rem;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: #78716c;
+    }
+
+    button {
+      background: none;
+      border: 1px solid #d6d3d1;
+      color: #57534e;
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    button:hover {
+      background: #292524;
+      color: #faf7f2;
+      border-color: #292524;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Personaje simple que saluda y parpadea -->
+    <div class="character" onclick="nextQuote()" title="Tocame">
+      <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+        <!-- Cuerpo -->
+        <circle cx="60" cy="68" r="34" fill="#e7e5e4" stroke="#292524" stroke-width="2.5"/>
+        <!-- Brazito saludando -->
+        <path class="hand" d="M92 66 Q106 54 102 42" stroke="#292524" stroke-width="4" stroke-linecap="round"/>
+        <!-- Ojos -->
+        <circle class="eye" cx="48" cy="62" r="3.2" fill="#292524"/>
+        <circle class="eye" cx="72" cy="62" r="3.2" fill="#292524"/>
+        <!-- Mejillas suaves -->
+        <circle cx="40" cy="70" r="4" fill="#fca5a5" opacity="0.55"/>
+        <circle cx="80" cy="70" r="4" fill="#fca5a5" opacity="0.55"/>
+        <!-- Sonrisa -->
+        <path d="M51 74 Q60 82 69 74" stroke="#292524" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+
+    <h1>Bruno, no te desanimes.</h1>
+
+    <p>
+      Que Álgebra y Geometría no te bajonee
+      Todavía queda otra instancia, y yo sé que podés, animos Bruno
+    </p>
+
+    <div class="quote" id="quoteBox">
+      <span id="quoteText">“El fracaso es simplemente la oportunidad de empezar de nuevo, esta vez con más inteligencia.”</span>
+      <span class="author" id="quoteAuthor">— Henry Ford</span>
+    </div>
+
+    <button onclick="nextQuote()">leer otra</button>
+  </div>
+
+  <script>
+    const quotes = [
+      {
+        text: "“El fracaso es simplemente la oportunidad de empezar de nuevo, esta vez con más inteligencia.”",
+        author: "— Henry Ford"
+      },
+      {
+        text: "“La victoria más importante es siempre la que está por venir.”",
+        author: "— Enzo Ferrari"
+      },
+      {
+        text: "“Ya sea que creas que puedes o que creas que no puedes, tienes razón.”",
+        author: "— Henry Ford"
+      }
+    ];
+
+    let i = 0;
+    const box = document.getElementById("quoteBox");
+    const text = document.getElementById("quoteText");
+    const author = document.getElementById("quoteAuthor");
+
+    function nextQuote() {
+      i = (i + 1) % quotes.length;
+      box.style.opacity = "0";
+      setTimeout(() => {
+        text.textContent = quotes[i].text;
+        author.textContent = quotes[i].author;
+        box.style.opacity = "1";
+      }, 200);
+    }
+  </script>
+</body>
+</html>
