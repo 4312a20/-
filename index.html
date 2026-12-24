@@ -2,186 +2,158 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>?</title>
-  <meta property="og:title" content="?" />
-  <meta property="og:description" content="?" />
-  <meta name="description" content="?" />
-  <meta name="theme-color" content="#f5f0e8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Navidad</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
+    :root {
+      --bg: #0f2a2e;
+      --card: #fffaf0;
+      --accent: #b91c1c;
+      --gold: #d4af37;
+      --ink: #1f2937;
+    }
+    * { box-sizing: border-box; }
     body {
-      min-height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #f5f0e8;
-      color: #24201e;
-      font-family: Georgia, "Times New Roman", serif;
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #1b494f, var(--bg));
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow: hidden;
       padding: 20px;
-      text-align: center;
-      overflow-x: hidden;
     }
-
-    #fx { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
-    .p {
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+    .flake {
       position: absolute;
-      font-size: 1.2rem;
-      animation: fly 800ms ease-out forwards;
+      top: -10px;
+      color: rgba(255,255,255,0.75);
+      animation: fall linear infinite;
     }
-    @keyframes fly {
-      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
-      20% { opacity: 1; }
-      100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.2); }
+    @keyframes fall {
+      to { transform: translateY(110vh); }
     }
-
-    .box {
-      width: 100%;
-      max-width: 360px;
-      background: #fffcf7;
-      border: 1px solid rgba(36, 32, 30, 0.12);
-      border-radius: 26px;
-      padding: 28px 20px;
-      box-shadow: 0 14px 35px rgba(36, 32, 30, 0.07);
+    .stage {
+      width: min(440px, 100%);
+      perspective: 1000px;
     }
-
-    .bear {
-      background: none;
+    .envelope {
+      background: var(--accent);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 44px 24px;
+      text-align: center;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      transition: transform 0.25s ease;
+    }
+    .envelope:hover { transform: translateY(-4px) scale(1.01); }
+    .letter {
+      display: none;
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+      border: 2px solid var(--gold);
+      animation: pop 0.45s ease;
+    }
+    .letter.open { display: block; }
+    .envelope.hidden { display: none; }
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    h1 { margin: 0 0 10px; color: var(--accent); font-size: 1.6rem; }
+    p { line-height: 1.55; margin: 0 0 14px; }
+    .gift-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #fef3c7;
+      border: 1px dashed var(--gold);
+      text-align: center;
+    }
+    button {
+      margin-top: 12px;
+      background: var(--accent);
+      color: #fff;
       border: none;
-      cursor: pointer;
-      touch-action: manipulation;
-      animation: float 3s ease-in-out infinite;
-    }
-    .bear.pop { animation: pop 0.45s ease; }
-    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.1) translateY(-10px); } 100% { transform: scale(1); } }
-
-    .paw { transform-origin: 135px 102px; animation: wave 2.2s ease-in-out infinite; }
-    @keyframes wave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-16deg); } }
-
-    .glasses { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); transform-origin: 90px 76px; }
-    .bear.up .glasses { transform: translateY(-9px); }
-    .eyes { opacity: 0; transition: opacity 0.2s; }
-    .bear.up .eyes { opacity: 1; }
-
-    h1 { font-size: 1.4rem; font-weight: normal; margin: 8px 0; }
-    .msg { color: #57534e; font-size: 0.98rem; line-height: 1.55; margin-bottom: 18px; }
-
-    .quote {
-      border-top: 1px solid rgba(36, 32, 30, 0.12);
-      border-bottom: 1px solid rgba(36, 32, 30, 0.12);
-      padding: 13px 6px;
-      margin-bottom: 18px;
-      font-style: italic;
-      font-size: 0.93rem;
-      line-height: 1.5;
-    }
-    .quote span { display: block; margin-top: 5px; font-style: normal; font-size: 0.78rem; color: #78716c; font-family: system-ui, sans-serif; }
-
-    .btns { display: flex; gap: 10px; justify-content: center; }
-    button.act {
-      font-family: system-ui, sans-serif;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 10px 16px;
       border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: 600;
       cursor: pointer;
-      border: 1px solid #24201e;
-      touch-action: manipulation;
     }
-    .ghost { background: transparent; color: #24201e; }
-    .solid { background: #24201e; color: #fffcf7; }
   </style>
 </head>
 <body>
-  <div id="fx"></div>
-  <main class="box">
-    <button class="bear" id="bear" type="button" aria-label="Osito">
-      <svg width="150" height="132" viewBox="0 0 180 160" fill="none">
-        <circle cx="46" cy="44" r="20" fill="#b8835a" stroke="#24201e" stroke-width="3"/>
-        <circle cx="46" cy="44" r="9" fill="#deb696"/>
-        <circle cx="134" cy="44" r="20" fill="#b8835a" stroke="#24201e" stroke-width="3"/>
-        <circle cx="134" cy="44" r="9" fill="#deb696"/>
-        <ellipse cx="90" cy="126" rx="38" ry="26" fill="#b8835a" stroke="#24201e" stroke-width="3"/>
-        <ellipse cx="90" cy="128" rx="20" ry="14" fill="#e8cfb8"/>
-        <g class="paw"><ellipse cx="135" cy="102" rx="12" ry="19" transform="rotate(-24 135 102)" fill="#9c6a45" stroke="#24201e" stroke-width="3"/></g>
-        <circle cx="90" cy="78" r="45" fill="#b8835a" stroke="#24201e" stroke-width="3"/>
-        <g class="eyes">
-          <circle cx="71" cy="74" r="4" fill="#24201e"/>
-          <circle cx="109" cy="74" r="4" fill="#24201e"/>
-        </g>
-        <ellipse cx="90" cy="94" rx="20" ry="14" fill="#e8cfb8" stroke="#24201e" stroke-width="2.5"/>
-        <ellipse cx="90" cy="88" rx="6.5" ry="4.5" fill="#24201e"/>
-        <path d="M82 98 Q90 105 98 98" stroke="#24201e" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-        <g class="glasses">
-          <path d="M44 70 H136" stroke="#24201e" stroke-width="4" stroke-linecap="round"/>
-          <rect x="48" y="64" width="37" height="23" rx="8" fill="#1c1917" stroke="#24201e" stroke-width="3"/>
-          <rect x="95" y="64" width="37" height="23" rx="8" fill="#1c1917" stroke="#24201e" stroke-width="3"/>
-          <path d="M85 72 H95" stroke="#24201e" stroke-width="4"/>
-          <path d="M56 81 L67 68" stroke="#faf7f2" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
-          <path d="M103 81 L114 68" stroke="#faf7f2" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
-        </g>
-      </svg>
-    </button>
+  <div class="snow" id="snow"></div>
 
-    <h1>vaaaaamos arriba ese ánimo</h1>
-    <p class="msg">Queda otra instancia y sé que podés</p>
-
-    <div class="quote">
-      <div id="qText">“El fracaso es simplemente la oportunidad de empezar de nuevo, esta vez con más inteligencia.”</div>
-      <span id="qAuth">— Henry Ford</span>
+  <div class="stage">
+    <div class="envelope" id="envelope" role="button" tabindex="0">
+      <div style="font-size: 3rem;">✉️</div>
+      <h2>Tienes una carta de Navidad</h2>
+      <p style="opacity:.9;">Toca para abrir</p>
     </div>
 
-    <div class="btns">
-      <button class="act ghost" id="qBtn" type="button">otra frase</button>
-      <button class="act solid" id="hBtn" type="button">ánimos! </button>
+    <div class="letter" id="letter">
+      <h1>¡Feliz Navidad, <span id="recipient">Persona Especial</span>!</h1>
+      <p>
+        Quería mandarte este detalle virtual para desearte unas fiestas llenas de calma,
+        risas y buenos momentos.
+      </p>
+      <div class="gift-box" id="giftBox">
+        <strong>Tu regalo virtual:</strong>
+        <div id="giftSecret" style="margin-top:8px; filter: blur(7px); transition: filter .35s;">
+          🎁 Vale por una cena / salida juntos (o el código de tu regalo)
+        </div>
+        <button id="revealBtn" type="button">Descubrir regalo</button>
+      </div>
     </div>
-  </main>
+  </div>
 
   <script>
-    const quotes = [
-      { t: "“El fracaso es simplemente la oportunidad de empezar de nuevo, esta vez con más inteligencia.”", a: "— Henry Ford" },
-      { t: "“La victoria más importante es siempre la que está por venir.”", a: "— Enzo Ferrari" },
-      { t: "“Ya sea que creas que puedes o que creas que no puedes, tienes razón.”", a: "— Henry Ford" }
-    ];
-    let i = 0, up = false;
-    const bear = document.getElementById("bear");
-    const fx = document.getElementById("fx");
+    const params = new URLSearchParams(location.search);
+    const para = params.get("para");
+    if (para) document.getElementById("recipient").textContent = para;
 
-    function burst(x, y) {
-      const icons = ["?", "??", "???"];
-      for (let k = 0; k < 7; k++) {
-        const el = document.createElement("span");
-        el.className = "p";
-        el.textContent = icons[k % icons.length];
-        const ang = (Math.PI * 2 * k) / 7;
-        el.style.left = x + "px";
-        el.style.top = y + "px";
-        el.style.setProperty("--x", Math.cos(ang) * 65 + "px");
-        el.style.setProperty("--y", Math.sin(ang) * 65 - 20 + "px");
-        fx.appendChild(el);
-        setTimeout(() => el.remove(), 820);
-      }
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+    const revealBtn = document.getElementById("revealBtn");
+    const giftSecret = document.getElementById("giftSecret");
+
+    function openLetter() {
+      envelope.classList.add("hidden");
+      letter.classList.add("open");
     }
-
-    function hype(e) {
-      bear.classList.remove("pop");
-      void bear.offsetWidth;
-      bear.classList.add("pop");
-      if (navigator.vibrate) navigator.vibrate(15);
-      const r = bear.getBoundingClientRect();
-      burst(e?.clientX || r.left + r.width / 2, e?.clientY || r.top + r.height / 2);
-    }
-
-    bear.addEventListener("click", (e) => { up = !up; bear.classList.toggle("up", up); hype(e); });
-    document.getElementById("hBtn").addEventListener("click", hype);
-    document.getElementById("qBtn").addEventListener("click", () => {
-      i = (i + 1) % quotes.length;
-      document.getElementById("qText").textContent = quotes[i].t;
-      document.getElementById("qAuth").textContent = quotes[i].a;
-      hype();
+    envelope.addEventListener("click", openLetter);
+    envelope.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") openLetter();
     });
+
+    revealBtn.addEventListener("click", () => {
+      giftSecret.style.filter = "none";
+      revealBtn.textContent = "¡Listo!";
+      revealBtn.disabled = true;
+    });
+
+    const snow = document.getElementById("snow");
+    for (let i = 0; i < 28; i++) {
+      const flake = document.createElement("div");
+      flake.className = "flake";
+      flake.textContent = "❄";
+      flake.style.left = Math.random() * 100 + "vw";
+      flake.style.fontSize = (10 + Math.random() * 14) + "px";
+      flake.style.opacity = (0.35 + Math.random() * 0.6).toFixed(2);
+      flake.style.animationDuration = (6 + Math.random() * 8) + "s";
+      flake.style.animationDelay = (-Math.random() * 10) + "s";
+      snow.appendChild(flake);
+    }
   </script>
 </body>
 </html>
