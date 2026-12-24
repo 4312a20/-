@@ -3,157 +3,431 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Feliz Navidad</title>
+  <title>¡Feliz Navidad, Bruno!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f2a2e;
-      --card: #fffaf0;
-      --accent: #b91c1c;
+      --bg-dark: #091c1e;
+      --bg-mid: #14363a;
+      --crimson: #9f1239;
+      --crimson-dark: #750b29;
       --gold: #d4af37;
-      --ink: #1f2937;
+      --gold-light: #f6e29c;
+      --paper: #fffaf2;
+      --ink: #2b231d;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       min-height: 100vh;
       display: grid;
       place-items: center;
-      background: radial-gradient(circle at top, #1b494f, var(--bg));
-      font-family: system-ui, -apple-system, sans-serif;
-      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(212, 175, 55, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(159, 18, 57, 0.22), transparent 45%),
+        radial-gradient(circle at top, var(--bg-mid), var(--bg-dark));
+      font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
       padding: 20px;
+      overflow-x: hidden;
     }
-    .snow {
+
+    /* Nieve de fondo */
+    .snow-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
     }
+
     .flake {
       position: absolute;
-      top: -10px;
-      color: rgba(255,255,255,0.75);
+      top: -24px;
+      color: #fff;
+      user-select: none;
       animation: fall linear infinite;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.65);
     }
+
     @keyframes fall {
-      to { transform: translateY(110vh); }
+      0% { transform: translateY(-20px) translateX(0) rotate(0deg); }
+      50% { transform: translateY(52vh) translateX(18px) rotate(180deg); }
+      100% { transform: translateY(108vh) translateX(-14px) rotate(360deg); }
     }
+
+    /* Explosión de nieve al abrir */
+    .burst-flake {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      color: #fff;
+      pointer-events: none;
+      z-index: 50;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+      animation: burst 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burst {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15) rotate(var(--rot));
+      }
+    }
+
     .stage {
-      width: min(440px, 100%);
-      perspective: 1000px;
+      position: relative;
+      z-index: 5;
+      width: min(560px, 100%);
+      display: grid;
+      place-items: center;
     }
+
+    /* Sobre cerrado */
     .envelope {
-      background: var(--accent);
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(155deg, var(--crimson), var(--crimson-dark));
       border: 2px solid var(--gold);
-      border-radius: 16px;
-      padding: 44px 24px;
+      border-radius: 22px;
+      padding: 46px 28px 38px;
       text-align: center;
-      color: #fff;
+      color: #fffaf0;
       cursor: pointer;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
-      transition: transform 0.25s ease;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.5), inset 0 0 0 6px rgba(212, 175, 55, 0.14);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-    .envelope:hover { transform: translateY(-4px) scale(1.01); }
-    .letter {
+
+    .envelope:hover {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: 0 34px 75px rgba(0, 0, 0, 0.58), 0 0 28px rgba(212, 175, 55, 0.28);
+    }
+
+    .envelope.hidden {
       display: none;
-      background: var(--card);
-      color: var(--ink);
-      border-radius: 18px;
-      padding: 28px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
-      border: 2px solid var(--gold);
-      animation: pop 0.45s ease;
     }
-    .letter.open { display: block; }
-    .envelope.hidden { display: none; }
-    @keyframes pop {
-      from { opacity: 0; transform: translateY(16px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+
+    .envelope-seal {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--gold-light), var(--gold));
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      animation: pulse 2.2s infinite ease-in-out;
     }
-    h1 { margin: 0 0 10px; color: var(--accent); font-size: 1.6rem; }
-    p { line-height: 1.55; margin: 0 0 14px; }
-    .gift-box {
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 12px;
-      background: #fef3c7;
-      border: 1px dashed var(--gold);
-      text-align: center;
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
     }
-    button {
-      margin-top: 12px;
-      background: var(--accent);
-      color: #fff;
+
+    .envelope h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.9rem, 5vw, 2.35rem);
+      margin: 0 0 10px;
+      color: var(--gold-light);
+      letter-spacing: 0.3px;
+    }
+
+    .envelope p {
+      margin: 0 0 24px;
+      line-height: 1.55;
+      font-size: 1.02rem;
+      color: rgba(255, 250, 240, 0.92);
+    }
+
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #3a2604;
       border: none;
       border-radius: 999px;
-      padding: 10px 18px;
+      padding: 12px 24px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Carta abierta */
+    .letter {
+      display: none;
+      position: relative;
+      width: 100%;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(255, 223, 128, 0.16), transparent 38%),
+        var(--paper);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 46px 32px 34px;
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.52),
+        0 0 36px rgba(212, 175, 55, 0.18);
+      overflow: hidden;
+      animation: letterIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .letter.open {
+      display: block;
+    }
+
+    @keyframes letterIn {
+      from { opacity: 0; transform: translateY(24px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Guirnalda de luces en la esquina superior */
+    .corner-lights {
+      position: absolute;
+      top: -6px;
+      right: -12px;
+      width: 240px;
+      height: 110px;
+      pointer-events: none;
+    }
+
+    .corner-lights-left {
+      position: absolute;
+      top: -6px;
+      left: -12px;
+      width: 180px;
+      height: 90px;
+      pointer-events: none;
+      transform: scaleX(-1);
+    }
+
+    .bulb {
+      transform-origin: center;
+      animation: twinkle 1.8s infinite alternate ease-in-out;
+    }
+
+    .bulb.b2 { animation-delay: 0.45s; }
+    .bulb.b3 { animation-delay: 0.9s; }
+    .bulb.b4 { animation-delay: 1.3s; }
+    .bulb.b5 { animation-delay: 0.25s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.55; filter: drop-shadow(0 0 2px currentColor); }
+      100% { opacity: 1; filter: drop-shadow(0 0 9px currentColor); }
+    }
+
+    .letter-intro {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--crimson);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      padding-right: 40px;
+    }
+
+    .letter-body {
+      font-size: 1.01rem;
+      line-height: 1.72;
+      color: var(--ink);
+      white-space: pre-wrap;
+    }
+
+    .letter-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(212, 175, 55, 0.7);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mini-note {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: #6b5344;
+    }
+
+    .replay-btn {
+      background: transparent;
+      border: 1px solid var(--crimson);
+      color: var(--crimson);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .replay-btn:hover {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    @media (max-width: 480px) {
+      .letter { padding: 42px 22px 28px; }
+      .corner-lights { width: 190px; }
+      .corner-lights-left { width: 135px; }
+      .letter-body { font-size: 0.97rem; line-height: 1.66; }
     }
   </style>
 </head>
 <body>
-  <div class="snow" id="snow"></div>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 
-  <div class="stage">
-    <div class="envelope" id="envelope" role="button" tabindex="0">
-      <div style="font-size: 3rem;">✉️</div>
-      <h2>Tienes una carta de Navidad</h2>
-      <p style="opacity:.9;">Toca para abrir</p>
-    </div>
+  <main class="stage">
+    <!-- Pantalla inicial -->
+    <section class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir carta de Navidad para Bruno">
+      <div class="envelope-seal">🎄</div>
+      <h1>¡Feliz Navidad, Bruno!</h1>
+      <p>Espero que hayas pasado una linda Nochebuena, así que...</p>
+      <button class="open-btn" type="button">Abrir carta ✨</button>
+    </section>
 
-    <div class="letter" id="letter">
-      <h1>¡Feliz Navidad, <span id="recipient">Persona Especial</span>!</h1>
-      <p>
-        Quería mandarte este detalle virtual para desearte unas fiestas llenas de calma,
-        risas y buenos momentos.
-      </p>
-      <div class="gift-box" id="giftBox">
-        <strong>Tu regalo virtual:</strong>
-        <div id="giftSecret" style="margin-top:8px; filter: blur(7px); transition: filter .35s;">
-          🎁 Vale por una cena / salida juntos (o el código de tu regalo)
-        </div>
-        <button id="revealBtn" type="button">Descubrir regalo</button>
+    <!-- Carta abierta -->
+    <article class="letter" id="letter" aria-live="polite">
+      <!-- Luces navideñas esquina derecha -->
+      <svg class="corner-lights" viewBox="0 0 240 110" fill="none" aria-hidden="true">
+        <path d="M-10,12 Q80,68 155,34 T255,44" stroke="#2f4f4f" stroke-width="2.5" fill="none" />
+        <g class="bulb b1" style="color:#ff4d6d;">
+          <circle cx="48" cy="40" r="6" fill="#ff4d6d" />
+          <circle cx="48" cy="40" r="10" fill="#ff4d6d" opacity="0.28" />
+        </g>
+        <g class="bulb b2" style="color:#ffd166;">
+          <circle cx="96" cy="50" r="6.5" fill="#ffd166" />
+          <circle cx="96" cy="50" r="11" fill="#ffd166" opacity="0.32" />
+        </g>
+        <g class="bulb b3" style="color:#2ec4b6;">
+          <circle cx="144" cy="39" r="6" fill="#2ec4b6" />
+          <circle cx="144" cy="39" r="10" fill="#2ec4b6" opacity="0.28" />
+        </g>
+        <g class="bulb b4" style="color:#ff6b6b;">
+          <circle cx="190" cy="34" r="6" fill="#ff6b6b" />
+          <circle cx="190" cy="34" r="10" fill="#ff6b6b" opacity="0.28" />
+        </g>
+        <g class="bulb b5" style="color:#ffe66d;">
+          <circle cx="222" cy="42" r="5.5" fill="#ffe66d" />
+          <circle cx="222" cy="42" r="10" fill="#ffe66d" opacity="0.3" />
+        </g>
+      </svg>
+
+      <!-- Luces navideñas esquina izquierda -->
+      <svg class="corner-lights-left" viewBox="0 0 240 110" fill="none" aria-hidden="true">
+        <path d="M-10,12 Q80,68 155,34 T255,44" stroke="#2f4f4f" stroke-width="2.5" fill="none" />
+        <g class="bulb b2" style="color:#ffd166;">
+          <circle cx="52" cy="41" r="6" fill="#ffd166" />
+          <circle cx="52" cy="41" r="10" fill="#ffd166" opacity="0.28" />
+        </g>
+        <g class="bulb b4" style="color:#ff4d6d;">
+          <circle cx="106" cy="48" r="6" fill="#ff4d6d" />
+          <circle cx="106" cy="48" r="10" fill="#ff4d6d" opacity="0.28" />
+        </g>
+        <g class="bulb b1" style="color:#2ec4b6;">
+          <circle cx="158" cy="36" r="5.5" fill="#2ec4b6" />
+          <circle cx="158" cy="36" r="9.5" fill="#2ec4b6" opacity="0.28" />
+        </g>
+      </svg>
+
+      <div class="letter-intro">✨ Carta de Navidad para Bruno</div>
+
+      <div class="letter-body">Feliz navidad Bruno!!🎄
+
+Quiero desearte de corazón que tengas una navidad muuuy linda, espero que puedas disfrutar de esta noche con las personas que querés y de esos pequeños momentos que aunque a veces parezcan simples, terminan siendo los más importantes.
+
+Deseo que nunca te falten las oportunidades para crecer, los sueños que te entusiasmen, los proyectos que te hagan levantarte con ganas y la fuerza para seguir adelante incluso cuando las cosas no salgan como esperabas.
+
+Pero por sobre todas las cosas, deseo que seas feliz. Que puedas encontrar tranquilidad en medio de tantas cosas, que puedas mirar hacia atrás y reconocer cuánto creciste, cuánto aprendiste y todo lo que fuiste capaz de hacer, incluso en esos momentos en los que quizás vos mismo no te diste demasiado crédito.
+
+También espero que nunca te olvides de vos en medio de tantas cosas 😑Gracias por haber compartido conmigo una parte de tus días, tus ocurrencias, tus alegrías y también esas cosas que no siempre son fáciles de contar, me alegra haber podido conocerte un poquito más allá de lo que uno ve a simple vista.
+
+Que Dios te cuide muchísimo, que ilumine tu camino y el de tu familia, que les regale salud, unión y fortaleza, y que esta navidad les traiga paz al corazón, deseo que se vengan cosas muy lindas para vos, de esas que te hagan sonreír de verdad y pensar que todo valió la pena.
+
+Asi que disfrutá mucho esta noche, comé rico 😑🔪, reíte, pasala bien con tu familia y descansá 
+
+Feliz Navidad ❤️</div>
+
+      <div class="letter-footer">
+        <span class="mini-note">Con mucho cariño, esta Navidad</span>
+        <button class="replay-btn" id="snowBtn" type="button">Más nieve ❄</button>
       </div>
-    </div>
-  </div>
+    </article>
+  </main>
 
   <script>
-    const params = new URLSearchParams(location.search);
-    const para = params.get("para");
-    if (para) document.getElementById("recipient").textContent = para;
+    const envelope = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+    const snowLayer = document.getElementById('snowLayer');
+    const snowBtn = document.getElementById('snowBtn');
 
-    const envelope = document.getElementById("envelope");
-    const letter = document.getElementById("letter");
-    const revealBtn = document.getElementById("revealBtn");
-    const giftSecret = document.getElementById("giftSecret");
-
-    function openLetter() {
-      envelope.classList.add("hidden");
-      letter.classList.add("open");
+    function createBackgroundSnow(count) {
+      const symbols = ['❄', '❅', '❆', '•'];
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'flake';
+        flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        flake.style.left = Math.random() * 100 + 'vw';
+        flake.style.fontSize = (9 + Math.random() * 15) + 'px';
+        flake.style.opacity = (0.3 + Math.random() * 0.6).toFixed(2);
+        flake.style.animationDuration = (6 + Math.random() * 9) + 's';
+        flake.style.animationDelay = (-Math.random() * 10) + 's';
+        snowLayer.appendChild(flake);
+      }
     }
-    envelope.addEventListener("click", openLetter);
-    envelope.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") openLetter();
+
+    function burstSnow(count = 36) {
+      const symbols = ['❄', '❅', '❆', '✨'];
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'burst-flake';
+        flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+        const distance = 95 + Math.random() * 230;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance;
+        const rot = (Math.random() * 360 - 180) + 'deg';
+        flake.style.setProperty('--tx', `${tx}px`);
+        flake.style.setProperty('--ty', `${ty}px`);
+        flake.style.setProperty('--rot', rot);
+        flake.style.fontSize = (14 + Math.random() * 18) + 'px';
+        document.body.appendChild(flake);
+        setTimeout(() => flake.remove(), 1400);
+      }
+    }
+
+    function openCard() {
+      burstSnow(42);
+      envelope.classList.add('hidden');
+      letter.classList.add('open');
+      createBackgroundSnow(18);
+    }
+
+    envelope.addEventListener('click', openCard);
+    envelope.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openCard();
+      }
     });
 
-    revealBtn.addEventListener("click", () => {
-      giftSecret.style.filter = "none";
-      revealBtn.textContent = "¡Listo!";
-      revealBtn.disabled = true;
-    });
+    snowBtn.addEventListener('click', () => burstSnow(30));
 
-    const snow = document.getElementById("snow");
-    for (let i = 0; i < 28; i++) {
-      const flake = document.createElement("div");
-      flake.className = "flake";
-      flake.textContent = "❄";
-      flake.style.left = Math.random() * 100 + "vw";
-      flake.style.fontSize = (10 + Math.random() * 14) + "px";
-      flake.style.opacity = (0.35 + Math.random() * 0.6).toFixed(2);
-      flake.style.animationDuration = (6 + Math.random() * 8) + "s";
-      flake.style.animationDelay = (-Math.random() * 10) + "s";
-      snow.appendChild(flake);
-    }
+    createBackgroundSnow(24);
   </script>
 </body>
 </html>
